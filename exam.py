@@ -14,9 +14,10 @@ def main():
         print("Ошибка ввода")
         return
 
-    if not (0 <= kr1 <= 10 and 0 <= kr2 <= 10 and 0 <= target <= 10):
-        print("Ошибка ввода")
-        return
+    for grade in (kr1, kr2, target):
+        if grade < 0 or grade > 10:
+            print("Ошибка ввода")
+            return
 
     result = minimum_exam(kr1, kr2, target)
     if result is None:
