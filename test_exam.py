@@ -47,3 +47,27 @@ class TestConsole(unittest.TestCase):
 
     def test_impossible(self):
         self.assertEqual(run_exam("0\n0\n8\n"), "Недостижимо\n")
+
+    def test_negative(self):
+        self.assertEqual(run_exam("-1\n5\n4\n"), "Ошибка ввода\n")
+
+    def test_too_high(self):
+        self.assertEqual(run_exam("3\n11\n4\n"), "Ошибка ввода\n")
+
+    def test_invalid_target(self):
+        self.assertEqual(run_exam("3\n6\n11\n"), "Ошибка ввода\n")
+
+    def test_letters(self):
+        self.assertEqual(run_exam("abc\n5\n4\n"), "Ошибка ввода\n")
+
+    def test_fraction(self):
+        self.assertEqual(run_exam("3.5\n5\n4\n"), "Ошибка ввода\n")
+
+    def test_empty_line(self):
+        self.assertEqual(run_exam("3\n\n4\n"), "Ошибка ввода\n")
+
+    def test_no_input(self):
+        self.assertEqual(run_exam(""), "Ошибка ввода\n")
+
+    def test_missing_target(self):
+        self.assertEqual(run_exam("3\n6\n"), "Ошибка ввода\n")
