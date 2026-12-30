@@ -1,4 +1,5 @@
 import subprocess
+import sys
 import unittest
 
 from exam import minimum_exam
@@ -29,7 +30,7 @@ class TestMinimumExam(unittest.TestCase):
 
 def run_exam(data):
     result = subprocess.run(
-        ["python3", "exam.py"],
+        [sys.executable, "exam.py"],
         input=data,
         text=True,
         capture_output=True,
