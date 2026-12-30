@@ -1,3 +1,4 @@
+import subprocess
 import unittest
 
 from exam import minimum_exam
@@ -24,3 +25,25 @@ class TestMinimumExam(unittest.TestCase):
 
     def test_exact_target(self):
         self.assertEqual(minimum_exam(1, 1, 1), 1)
+
+
+def run_exam(data):
+    result = subprocess.run(
+        ["python3", "exam.py"],
+        input=data,
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    return result.stdout
+
+
+class TestConsole(unittest.TestCase):
+    def test_number(self):
+        self.assertEqual(run_exam(" 3 \n6\n4\n"), "4\n")
+
+    def test_zero(self):
+        self.assertEqual(run_exam("10\n10\n3\n"), "0\n")
+
+    def test_impossible(self):
+        self.assertEqual(run_exam("0\n0\n8\n"), "Недостижимо\n")
